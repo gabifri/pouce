@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="citronGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e7ff42" />
+      <stop offset="100%" stop-color="#d8f22a" />
+    </linearGradient>
+    <linearGradient id="violetStroke" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#d8f22a" />
+      <stop offset="100%" stop-color="#8b5cf6" />
+    </linearGradient>
+  </defs>
+  <!-- Rounded Squircle Badge -->
+  <rect x="2" y="2" width="60" height="60" rx="18" fill="url(#citronGrad)" stroke="url(#violetStroke)" stroke-width="3" />
+  <!-- Subtle Violet Accent Spark -->
+  <circle cx="51" cy="13" r="4" fill="#8b5cf6" />
+  <!-- Bold Thumbs Up Icon -->
+  <g transform="translate(14, 13) scale(1.5)">
+    <path
+      d="M7 10v12"
+      stroke="#090a10"
+      stroke-width="2.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"
+      fill="#090a10"
+      stroke="#090a10"
+      stroke-width="2.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </g>
+</svg>
