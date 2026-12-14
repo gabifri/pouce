@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Unbounded', cursive, system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    --color-night: #090a10;
+    --color-night-surface: #10101a;
+    --color-night-card: #151424;
+    --color-citron: #d8f22a;
+    --color-violet: #8b5cf6;
+    --color-violet-deep: #6d28d9;
+  }
+  
+  body {
+    font-family: var(--font-sans);
+    background-color: #090a10;
+    color: #f3f4f6;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Custom pattern & aesthetic */
+.bg-grid-pattern {
+  background-size: 36px 36px;
+  background-image: 
+    linear-gradient(to right, rgba(139, 92, 246, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(139, 92, 246, 0.05) 1px, transparent 1px);
+}
+
+.bg-dots-pattern {
+  background-image: radial-gradient(rgba(216, 242, 42, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Glass & Card styles for Pouce */
+.pouce-card {
+  background: rgba(18, 16, 30, 0.75);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(139, 92, 246, 0.16);
+}
+
+.pouce-card:hover {
+  border-color: rgba(216, 242, 42, 0.3);
+}
+
+.pouce-glow-citron {
+  box-shadow: 0 0 25px -4px rgba(216, 242, 42, 0.35);
+}
+
+.pouce-glow-violet {
+  box-shadow: 0 0 30px -4px rgba(139, 92, 246, 0.35);
+}
+
+/* Custom modern scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #090a10;
+}
+::-webkit-scrollbar-thumb {
+  background: #252238;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #413a63;
+}

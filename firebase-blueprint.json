@@ -1,0 +1,252 @@
+{
+  "entities": {
+    "Teacher": {
+      "title": "Teacher",
+      "description": "Registered instructor profile on Pouce platform",
+      "type": "object",
+      "properties": {
+        "firstName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "First name of the teacher"
+        },
+        "lastName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Last name of the teacher"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Email address"
+        },
+        "school": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "University, school or training organization"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["firstName", "lastName", "email"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "A practical course or TP lab managed by a teacher",
+      "type": "object",
+      "properties": {
+        "teacherId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "UID of teacher who created the course"
+        },
+        "teacherName": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Display name of teacher"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Title of the course or lab session"
+        },
+        "code": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 20,
+          "description": "Unique short course code (e.g. TP-REACT)"
+        },
+        "room": {
+          "type": "string",
+          "maxLength": 50,
+          "description": "Classroom or lab identifier (e.g. Lab 4B)"
+        },
+        "passcode": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Teacher access PIN for this course"
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether the TP queue is actively open for students"
+        },
+        "subjectDomain": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "General domain of the course (design, video_motion, 3d_game, dev, marketing_com, general)"
+        },
+        "tools": {
+          "type": "array",
+          "description": "List of tools and software used in this course (e.g. Suite Adobe, Figma, Blender)"
+        },
+        "helpLocationMode": {
+          "type": "string",
+          "enum": ["teacher_moves", "student_moves"],
+          "description": "Whether the teacher goes to the student's desk or the student comes to the teacher's desk"
+        },
+        "categories": {
+          "type": "array",
+          "description": "List of customizable problem topics for this course"
+        },
+        "maxTimePerStudentMinutes": {
+          "type": "number",
+          "description": "Maximum target minutes the teacher wants to spend per student (0 = disabled)"
+        },
+        "studentRoster": {
+          "type": "array",
+          "description": "Optional list of student names enrolled in this class"
+        },
+        "checkedStudents": {
+          "type": "array",
+          "description": "List of student names whose work has been checked by the teacher"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["teacherId", "title", "code", "active"]
+    },
+    "Ticket": {
+      "title": "Ticket",
+      "description": "A student help request ticket in a specific course queue",
+      "type": "object",
+      "properties": {
+        "courseId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "ID or code of course this ticket belongs to"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Name of the student requesting assistance"
+        },
+        "tableNumber": {
+          "type": "string",
+          "maxLength": 30,
+          "description": "Physical location or table of the student"
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 50,
+          "description": "Category or topic of the problem"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 1000,
+          "description": "Description of the student's issue or question"
+        },
+        "screenshotUrl": {
+          "type": "string",
+          "maxLength": 400000,
+          "description": "Optional compressed screenshot of error"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["waiting", "in_progress", "resolved", "cancelled"],
+          "description": "Status of the help request"
+        },
+        "urgency": {
+          "type": "string",
+          "enum": ["normal", "blocking", "quick_question"],
+          "description": "Urgency level"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "startedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when teacher started attending the student"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "resolvedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "resolvedBy": {
+          "type": "string",
+          "maxLength": 60
+        }
+      },
+      "required": ["studentName", "category", "description", "status"]
+    },
+    "StudentCall": {
+      "title": "StudentCall",
+      "description": "A teacher call/summon to check a student's work with real-time notification",
+      "type": "object",
+      "properties": {
+        "courseId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Course ID or code"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Name of the student being called by the teacher"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "description": "Instructions or reason for the call"
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Where the check happens (teacher desk or student desk)"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "acknowledged", "completed"],
+          "description": "Call status"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["courseId", "studentName", "message", "status"]
+    }
+  },
+  "firestore": {
+    "/teachers/{teacherId}": {
+      "schema": "Teacher",
+      "description": "Teacher user profiles"
+    },
+    "/courses/{courseId}": {
+      "schema": "Course",
+      "description": "Course and TP lab instances"
+    },
+    "/tickets/{ticketId}": {
+      "schema": "Ticket",
+      "description": "Student queue tickets for courses"
+    },
+    "/calls/{callId}": {
+      "schema": "StudentCall",
+      "description": "Teacher calls to check student work"
+    }
+  }
+}

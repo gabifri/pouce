@@ -1,0 +1,6 @@
+{
+  "name": "Pouce - TP ISSUE",
+  "description": "Pouce — La file d'attente interactive et intelligente pour les TP, séances de code et ateliers en autonomie.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

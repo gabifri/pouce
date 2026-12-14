@@ -1,0 +1,120 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        (request.auth.token.email == 'leotorras75@gmail.com' && request.auth.token.email_verified == true) ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidStatus(status) {
+      return status in ['waiting', 'in_progress', 'resolved', 'cancelled'];
+    }
+
+    function isValidUrgency(urgency) {
+      return urgency in ['normal', 'blocking', 'quick_question'];
+    }
+
+    function isValidCallStatus(status) {
+      return status in ['pending', 'acknowledged', 'completed'];
+    }
+
+    function isValidTeacher(data) {
+      return data.firstName is string && data.firstName.size() >= 1 && data.firstName.size() <= 60 &&
+        data.lastName is string && data.lastName.size() >= 1 && data.lastName.size() <= 60 &&
+        data.email is string && data.email.size() <= 120 &&
+        (!('school' in data) || (data.school is string && data.school.size() <= 120));
+    }
+
+    match /teachers/{teacherId} {
+      allow read: if true;
+      allow write: if isValidId(teacherId) && isValidTeacher(incoming());
+    }
+
+    function isValidCourse(data) {
+      return data.title is string && data.title.size() >= 1 && data.title.size() <= 100 &&
+        data.code is string && data.code.size() >= 1 && data.code.size() <= 30 &&
+        data.active is bool &&
+        (!('room' in data) || (data.room is string && data.room.size() <= 50)) &&
+        (!('passcode' in data) || (data.passcode is string && data.passcode.size() <= 64)) &&
+        (!('teacherName' in data) || (data.teacherName is string && data.teacherName.size() <= 100)) &&
+        (!('subjectDomain' in data) || (data.subjectDomain is string && data.subjectDomain.size() <= 40)) &&
+        (!('tools' in data) || (data.tools is list && data.tools.size() <= 50)) &&
+        (!('helpLocationMode' in data) || (data.helpLocationMode in ['teacher_moves', 'student_moves'])) &&
+        (!('categories' in data) || (data.categories is list && data.categories.size() <= 50)) &&
+        (!('maxTimePerStudentMinutes' in data) || (data.maxTimePerStudentMinutes is number && data.maxTimePerStudentMinutes >= 0 && data.maxTimePerStudentMinutes <= 180)) &&
+        (!('studentRoster' in data) || (data.studentRoster is list && data.studentRoster.size() <= 200)) &&
+        (!('checkedStudents' in data) || (data.checkedStudents is list && data.checkedStudents.size() <= 200));
+    }
+
+    match /courses/{courseId} {
+      allow read: if true;
+      allow write: if isValidId(courseId) && isValidCourse(incoming());
+      allow delete: if isValidId(courseId);
+    }
+
+    function isValidTicket(data) {
+      return data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 60 &&
+        data.category is string && data.category.size() >= 1 && data.category.size() <= 50 &&
+        data.description is string && data.description.size() >= 1 && data.description.size() <= 1000 &&
+        isValidStatus(data.status) &&
+        (!('courseId' in data) || (data.courseId is string && data.courseId.size() <= 128)) &&
+        (!('tableNumber' in data) || (data.tableNumber is string && data.tableNumber.size() <= 30)) &&
+        (!('screenshotUrl' in data) || (data.screenshotUrl is string && data.screenshotUrl.size() <= 400000)) &&
+        (!('urgency' in data) || isValidUrgency(data.urgency)) &&
+        (!('studentUid' in data) || (data.studentUid is string && data.studentUid.size() <= 128)) &&
+        (!('startedAt' in data) || (data.startedAt is string && data.startedAt.size() <= 64)) &&
+        (!('resolvedBy' in data) || (data.resolvedBy is string && data.resolvedBy.size() <= 60));
+    }
+
+    function isValidTicketCreate(data) {
+      return isValidTicket(data) &&
+        data.keys().hasAll(['studentName', 'category', 'description', 'status']);
+    }
+
+    match /tickets/{ticketId} {
+      allow read, list: if true;
+      allow create: if isValidId(ticketId) && isValidTicketCreate(incoming());
+      allow update: if isValidId(ticketId) && isValidTicket(incoming());
+      allow delete: if isValidId(ticketId);
+    }
+
+    function isValidStudentCall(data) {
+      return data.courseId is string && data.courseId.size() >= 1 && data.courseId.size() <= 128 &&
+        data.studentName is string && data.studentName.size() >= 1 && data.studentName.size() <= 60 &&
+        data.message is string && data.message.size() >= 1 && data.message.size() <= 300 &&
+        isValidCallStatus(data.status) &&
+        (!('location' in data) || (data.location is string && data.location.size() <= 60));
+    }
+
+    match /calls/{callId} {
+      allow read, list: if true;
+      allow create, update: if isValidId(callId) && isValidStudentCall(incoming());
+      allow delete: if isValidId(callId);
+    }
+
+    match /admins/{adminId} {
+      allow read: if isSignedIn();
+      allow write: if isAdmin();
+    }
+  }
+}
